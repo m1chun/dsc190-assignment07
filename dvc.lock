@@ -5,24 +5,24 @@ stages:
     deps:
     - path: data/raw/events.csv
       hash: md5
-      md5: dd42038ea1c9c09a066d8943b6592a30
-      size: 1782
+      md5: 431ff8b1e99f6c5ac0a423d9e37ac2a9
+      size: 73240
     - path: src/clean.py
       hash: md5
-      md5: b95ced77bcc7890241b70b10a9194f4e
-      size: 1575
+      md5: 872a769ea0b3c0b9f39955dea7e38d16
+      size: 1585
     outs:
     - path: data/clean/events.csv
       hash: md5
-      md5: 1805e315d47ed1ddcb615a3cb0a037ff
-      size: 1486
+      md5: baa4d5db9f04ac113581f69afd699406
+      size: 45736
   transform:
     cmd: uv run python src/transform.py
     deps:
     - path: data/clean/events.csv
       hash: md5
-      md5: 1805e315d47ed1ddcb615a3cb0a037ff
-      size: 1486
+      md5: baa4d5db9f04ac113581f69afd699406
+      size: 45736
     - path: src/transform.py
       hash: md5
       md5: d8b94e45e2f9f001e8c88b55c8b996a1
@@ -30,15 +30,15 @@ stages:
     outs:
     - path: data/transformed/events.csv
       hash: md5
-      md5: b063e9354135e81acaa1969c2a055bde
-      size: 1942
+      md5: fbe94a94b0828f6ba8c610599fec4c33
+      size: 59711
   features:
     cmd: uv run python src/features.py
     deps:
     - path: data/transformed/events.csv
       hash: md5
-      md5: b063e9354135e81acaa1969c2a055bde
-      size: 1942
+      md5: fbe94a94b0828f6ba8c610599fec4c33
+      size: 59711
     - path: src/features.py
       hash: md5
       md5: 7e62097c254fbf85fe43db1a83def863
@@ -46,5 +46,5 @@ stages:
     outs:
     - path: data/features/events.csv
       hash: md5
-      md5: e58c9b662fcfbd7b9512b81adf709775
-      size: 2878
+      md5: 762c1ad4d8f57e4aa074e7652a5de085
+      size: 88056

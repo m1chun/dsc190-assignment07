@@ -9,7 +9,7 @@ Stage 1: clean
 import pathlib
 import pandas as pd
 
-VALID_EVENT_TYPES = {"click", "view", "purchase"}
+VALID_EVENT_TYPES = {"click", "view", "purchase", "scroll"}
 
 RAW = pathlib.Path("data/raw/events.csv")
 OUT = pathlib.Path("data/clean/events.csv")
