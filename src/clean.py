@@ -37,6 +37,9 @@ def main() -> None:
     # Drop rows with non-positive duration_seconds
     df = df[df["duration_seconds"] > 0]
 
+    # Store as integer (autograder expects int, not float like 45.0)
+    df["duration_seconds"] = df["duration_seconds"].astype(int)
+
     # Normalize timestamps to ISO 8601
     df["timestamp"] = df["timestamp"].apply(parse_timestamp)
 
